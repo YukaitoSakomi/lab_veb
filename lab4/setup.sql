@@ -2,6 +2,8 @@
 CREATE DATABASE IF NOT EXISTS site DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE site;
 
+SET NAMES utf8mb4;
+
 -- Таблица новостей
 CREATE TABLE IF NOT EXISTS news (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -30,3 +32,4 @@ INSERT INTO contacts (label, value) VALUES
 ('Телефон', '+7 (495) 123-45-67'),
 ('Email', 'info@site.local'),
 ('Адрес', 'г. Москва, ул. Примерная, д. 1');
+
