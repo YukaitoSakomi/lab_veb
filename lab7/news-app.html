@@ -9,11 +9,15 @@
 <body>
 <h1>Новости</h1>
 <form id="news-form">
+    <input type="hidden" name="id" id="edit-id">
     <p><label>Заголовок <input name="title" maxlength="255" required></label></p>
     <p><label>Текст <textarea name="content" maxlength="10000" required></textarea></label></p>
-    <button type="submit">Добавить</button>
+    <button type="submit" id="form-submit">Добавить</button>
+    <button type="button" id="cancel-edit" style="display:none;">Отмена</button>
 </form>
 <p id="message" role="status" aria-live="polite"></p>
+<p id="count">Отображено: 0 новостей</p>
+<p><label>Поиск по заголовкам: <input type="search" id="search" placeholder="Введите текст…"></label></p>
 <button id="reload" type="button">Обновить список</button>
 <ul id="news-list"></ul>
 </body>

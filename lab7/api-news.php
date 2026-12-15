@@ -61,6 +61,32 @@ try {
         }
         reply(['deleted' => $id]);
     }
+    if ($data['action'] === 'update') {
+        $id = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]);
+        if (!$id) {
+            reply(['error' => 'Некорректный идентификатор.'], 422);
+        }
+        $stmt = $pdo->prepare('SELECT id, title, content FROM news WHERE id = ?');
+        $stmt->execute([$id]);
+        $existing = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$existing) {
+            reply(['error' => 'Новость не найдена.'], 404);
+        }
+        $title = is_string($data['title'] ?? null) ? trim($data['title']) : '';
+        $content = is_string($data['content'] ?? null) ? trim($data['content']) : '';
+        if ($title === '' || mb_strlen($title, 'UTF-8') > 255 ||
+            $content === '' || mb_strlen($content, 'UTF-8') > 10000) {
+            reply(['error' => 'Введите заголовок (1–255 символов) и текст (1–10000).'], 422);
+        }
+        $stmt = $pdo->prepare('UPDATE news SET title = ?, content = ? WHERE id = ?');
+        $stmt->execute([$title, $content, $id]);
+        reply(['item' => [
+            'id' => (int) $id,
+            'title' => $title,
+            'content' => $content,
+        ]]);
+    }
     reply(['error' => 'Неизвестная операция.'], 400);
 } catch (Throwable $e) {
     error_log((string) $e);
